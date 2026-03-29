@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soi Cầu Tài Xỉu Pro Max - Phiên Bản Tâm Lý Học</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        .btn-bounce:active { transform: scale(0.95); }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px currentColor; }
+            50% { box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+        }
+        .pulse-glow { animation: pulse-glow 2s infinite; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.5s ease-in-out; }
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 8px;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.5);
+        }
+        .gradient-border {
+            background: linear-gradient(135deg, #000000, #666666, #ffffff);
+            padding: 2px;
+            border-radius: 1rem;
+        }
+        .drop-zone {
+            border: 2px dashed #4b5563;
+            transition: all 0.3s;
+        }
+        .drop-zone.dragover {
+            border-color: #000;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        /* TÀI = ĐEN */
+        .tai-ball {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            color: white;
+            border: 2px solid #444;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        .tai-btn {
+            background: linear-gradient(135deg, #2d2d2d 0%, #000000 100%);
+            border: 2px solid #555;
+        }
+        .tai-btn:hover {
+            background: linear-gradient(135deg, #3d3d3d 0%, #1a1a1a 100%);
+        }
+        /* XỈU = TRẮNG */
+        .xiu-ball {
+            background: linear-gradient(135deg, #ffffff 0%, #e5e5e5 100%);
+            color: black;
+            border: 2px solid #ccc;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+        .xiu-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            color: black;
+            border: 2px solid #ccc;
+        }
+        .xiu-btn:hover {
+            background: linear-gradient(135deg, #f5f5f5 0%, #d0d0d0 100%);
+        }
+        .psychology-card {
+            transition: all 0.3s;
+        }
+        .psychology-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white min-h-screen">
+    <div class="container mx-auto px-4 py-6 max-w-5xl">
+        
+        <!-- HEADER -->
+        <header class="text-center mb-6">
+            <div class="gradient-border inline-block mb-4">
+                <div class="bg-gray-900 px-6 py-3 rounded-xl">
+                    <h1 class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-gray-400 via-white to-gray-600 bg-clip-text text-transparent">
+                        🎲 SOI CẦU TÀI XỈU PRO MAX 🎲
+                    </h1>
+                    <p class="text-sm text-gray-400 mt-1">🧠 Phiên bản Tâm Lý Học Chuyên Sâu + Đọc Ảnh AI</p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 text-sm">
+                <span class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-black border border-gray-500"></span> TÀI = ĐEN
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-white border border-gray-400"></span> XỈU = TRẮNG
+                </span>
+            </div>
+        </header>
+
+        <!-- CẢNH BÁO TÂM LÝ -->
+        <section id="psychologyAlert" class="mb-6 hidden">
+            <div class="glass-card rounded-xl p-4 border-l-4 border-red-500 shake">
+                <div class="flex items-start gap-3">
+                    <span class="text-3xl">🧠</span>
+                    <div>
+                        <h3 class="font-bold text-red-400 text-lg">CẢNH BÁO TÂM LÝ</h3>
+                        <p id="psychologyAlertText" class="text-gray-300"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KHUYẾN NGHỊ CHÍNH -->
+        <section id="mainRecommendation" class="mb-6 glass-card rounded-xl p-4 border-2 border-gray-700">
+            <h2 class="text-lg font-bold mb-3 text-center flex items-center justify-center gap-2">
+                <span>📊</span> KHUYẾN NGHỊ PHIÊN TIẾP THEO
+            </h2>
+            <div id="recommendationContent" class="text-center">
+                <p class="text-gray-400">Nhập ít nhất 30 phiên để có khuyến nghị chính xác</p>
+            </div>
+        </section>
+
+        <!-- NÚT NHẬP NHANH -->
+        <section class="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+            <button id="btnTai" onclick="addResult('T')" 
+                class="btn-bounce tai-btn text-white font-bold py-4 px-6 rounded-xl text-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                <span class="w-6 h-6 bg-black rounded-full border-2 border-gray-500"></span> TÀI (T)
+            </button>
+            <button id="btnXiu" onclick="addResult('X')" 
+                class="btn-bounce xiu-btn font-bold py-4 px-6 rounded-xl text-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                <span class="w-6 h-6 bg-white rounded-full border-2 border-gray-400"></span> XỈU (X)
+            </button>
+            <button onclick="undoLast()" 
+                class="btn-bounce bg-gradient-to-br from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white font-bold py-3 px-4 rounded-xl transition-all">
+                ↩️ Hoàn tác
+            </button>
+            <button onclick="clearAll()" 
+                class="btn-bounce bg-gradient-to-br from-gray-600 to-gray-700 hover:from-gray-500 hover:to-gray-600 text-white font-bold py-3 px-4 rounded-xl transition-all">
+                🗑️ Xóa hết
+            </button>
+        </section>
+
+        <!-- ĐỌC HÌNH ẢNH -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-3 flex items-center gap-2">
+                <span>📸</span> NHẬP TỪ HÌNH ẢNH (AI Scan)
+            </h3>
+            <div id="dropZone" class="drop-zone rounded-xl p-6 text-center cursor-pointer mb-4"
+                onclick="document.getElementById('imageInput').click()">
+                <input type="file" id="imageInput" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
+                <div class="text-4xl mb-2">🖼️</div>
+                <p class="text-gray-400">Kéo thả hoặc click để chọn ảnh lịch sử kết quả</p>
+                <p class="text-sm text-gray-500 mt-1">Hỗ trợ: Ảnh có vòng tròn ĐEN (TÀI) / TRẮNG (XỈU)</p>
+            </div>
+            
+            <!-- Preview ảnh -->
+            <div id="imagePreview" class="hidden mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="font-bold text-sm">Xem trước & Chỉnh sửa:</h4>
+                    <button onclick="clearImagePreview()" class="text-red-400 text-sm hover:underline">Xóa ảnh</button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <img id="previewImg" class="max-h-48 rounded-lg mx-auto border border-gray-600" alt="Preview">
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400 mb-2">Kết quả phát hiện (<span id="detectedCount">0</span> phiên):</p>
+                        <div id="detectedResults" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-2 bg-gray-800 rounded-lg">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-2 mt-3">
+                    <button onclick="confirmImageResults()" 
+                        class="flex-1 btn-bounce bg-green-600 hover:bg-green-500 px-4 py-2 rounded-lg font-bold transition-all">
+                        ✅ Xác nhận & Nhập
+                    </button>
+                    <button onclick="manualEditResults()" 
+                        class="btn-bounce bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-bold transition-all">
+                        ✏️ Sửa thủ công
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing indicator -->
+            <div id="processingIndicator" class="hidden text-center py-4">
+                <div class="animate-spin text-4xl mb-2">⚙️</div>
+                <p class="text-gray-400">Đang phân tích hình ảnh...</p>
+                <p id="processingStatus" class="text-sm text-gray-500"></p>
+            </div>
+
+            <!-- Cài đặt quét -->
+            <div class="mt-4 p-3 bg-gray-800/50 rounded-lg">
+                <h4 class="font-bold text-sm mb-2">⚙️ Cài đặt quét ảnh:</h4>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="flex items-center gap-2 text-sm">
+                        <input type="radio" name="scanMode" value="color" checked class="accent-blue-500">
+                        <span>Quét theo màu (Nhanh)</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-sm">
+                        <input type="radio" name="scanMode" value="ocr" class="accent-blue-500">
+                        <span>OCR đọc chữ (Chính xác)</span>
+                    </label>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-gray-500">Ngưỡng màu ĐEN (TÀI):</label>
+                        <input type="range" id="darkThreshold" min="30" max="100" value="60" class="w-full accent-gray-500">
+                        <span class="text-xs text-gray-400">Pixel tối hơn: <span id="darkThresholdVal">60</span></span>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-500">Ngưỡng màu TRẮNG (XỈU):</label>
+                        <input type="range" id="lightThreshold" min="180" max="250" value="200" class="w-full accent-gray-300">
+                        <span class="text-xs text-gray-400">Pixel sáng hơn: <span id="lightThresholdVal">200</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NHẬP HÀNG LOẠT TEXT -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-2 flex items-center gap-2">
+                <span>📝</span> Nhập hàng loạt (Text)
+            </h3>
+            <div class="flex gap-2">
+                <input type="text" id="bulkInput" placeholder="Ví dụ: T X X T T X T T T X..." 
+                    class="flex-1 bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="bulkImport()" 
+                    class="btn-bounce bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-bold transition-all">
+                    Nhập
+                </button>
+            </div>
+        </section>
+
+        <!-- PHÂN TÍCH TÂM LÝ -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-4 flex items-center gap-2">
+                <span>🧠</span> PHÂN TÍCH TÂM LÝ & BẪY CỜ BẠC
+            </h3>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="psychologyCards">
+                <!-- Ngụy biện con bạc -->
+                <div class="psychology-card p-4 rounded-xl bg-gradient-to-br from-purple-900/50 to-purple-800/30 border border-purple-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🎰</span>
+                        <h4 class="font-bold text-purple-300">Ngụy Biện Con Bạc</h4>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-2">Tin rằng sau chuỗi dài, kết quả ngược "phải" xảy ra.</p>
+                    <div id="gamblerFallacy" class="text-sm">
+                        <p class="text-gray-500">Đang phân tích...</p>
+                    </div>
+                </div>
+
+                <!-- Bàn tay nóng -->
+                <div class="psychology-card p-4 rounded-xl bg-gradient-to-br from-orange-900/50 to-orange-800/30 border border-orange-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🔥</span>
+                        <h4 class="font-bold text-orange-300">Bàn Tay Nóng</h4>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-2">Ảo tưởng chuỗi thắng sẽ tiếp tục mãi.</p>
+                    <div id="hotHandFallacy" class="text-sm">
+                        <p class="text-gray-500">Đang phân tích...</p>
+                    </div>
+                </div>
+
+                <!-- Đuổi theo thua lỗ -->
+                <div class="psychology-card p-4 rounded-xl bg-gradient-to-br from-red-900/50 to-red-800/30 border border-red-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">💸</span>
+                        <h4 class="font-bold text-red-300">Đuổi Theo Thua Lỗ</h4>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-2">Gấp thếp để gỡ - con đường phá sản.</p>
+                    <div id="lossChasing" class="text-sm">
+                        <p class="text-gray-500">Đang phân tích...</p>
+                    </div>
+                </div>
+
+                <!-- Thiên kiến xác nhận -->
+                <div class="psychology-card p-4 rounded-xl bg-gradient-to-br from-blue-900/50 to-blue-800/30 border border-blue-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">👁️</span>
+                        <h4 class="font-bold text-blue-300">Thiên Kiến Xác Nhận</h4>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-2">Chỉ nhớ lần đúng, quên lần sai.</p>
+                    <div id="confirmationBias" class="text-sm">
+                        <p class="text-gray-500">Đang phân tích...</p>
+                    </div>
+                </div>
+
+                <!-- Ảo tưởng kiểm soát -->
+                <div class="psychology-card p-4 rounded-xl bg-gradient-to-br from-cyan-900/50 to-cyan-800/30 border border-cyan-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🎮</span>
+                        <h4 class="font-bold text-cyan-300">Ảo Tưởng Kiểm Soát</h4>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-2">Tin có thể "đọc vị" kết quả ngẫu nhiên.</p>
+                    <div id="illusionControl" class="text-sm">
+                        <p class="text-gray-500">Đang phân tích...</p>
+                    </div>
+                </div>
+
+                <!-- Chi phí chìm -->
+                <div class="psychology-card p-4 rounded-xl bg-gradient-to-br from-yellow-900/50 to-yellow-800/30 border border-yellow-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">⚓</span>
+                        <h4 class="font-bold text-yellow-300">Chi Phí Chìm</h4>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-2">"Đã thua nhiều nên phải chơi tiếp".</p>
+                    <div id="sunkCost" class="text-sm">
+                        <p class="text-gray-500">Đang phân tích...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Điểm tâm lý -->
+            <div class="mt-4 p-4 rounded-xl bg-gray-800/50 border border-gray-600">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-bold">📊 Điểm An Toàn Tâm Lý</h4>
+                    <span id="psychologyScore" class="text-2xl font-bold">--</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-4 overflow-hidden">
+                    <div id="psychologyBar" class="h-full bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 transition-all duration-500" style="width: 50%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                    <span>Nguy hiểm</span>
+                    <span>An toàn</span>
+                </div>
+                <p id="psychologyAdvice" class="mt-3 text-sm text-gray-300"></p>
+            </div>
+        </section>
+
+        <!-- LỊCH SỬ KẾT QUẢ -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                <h3 class="font-bold flex items-center gap-2">
+                    <span>📜</span> Lịch sử (<span id="totalCount">0</span> phiên)
+                </h3>
+                <div class="text-sm flex gap-3">
+                    <span class="flex items-center gap-1">
+                        <span class="w-3 h-3 rounded-full bg-black border border-gray-500"></span>
+                        <span id="taiCount">TÀI: 0</span>
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-3 h-3 rounded-full bg-white border border-gray-400"></span>
+                        <span id="xiuCount">XỈU: 0</span>
+                    </span>
+                    <span class="text-yellow-400" id="streakInfo">Chuỗi: 0</span>
+                </div>
+            </div>
+            <div id="historyGrid" class="history-grid max-h-56 overflow-y-auto p-3 bg-gray-800/50 rounded-lg">
+                <p class="text-gray-500 text-sm col-span-full text-center">Chưa có dữ liệu</p>
+            </div>
+            <!-- Pattern -->
+            <div class="mt-3 p-3 bg-gray-800/50 rounded-lg">
+                <h4 class="text-sm font-bold mb-2">🔍 Pattern 20 phiên cuối:</h4>
+                <div id="recentPattern" class="flex flex-wrap gap-1 text-xs">
+                    <span class="text-gray-500">Chưa có dữ liệu</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BẢNG XẾP HẠNG -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-3 flex items-center gap-2">
+                <span>🏆</span> BẢNG XẾP HẠNG PHƯƠNG PHÁP
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-gray-700/50">
+                        <tr>
+                            <th class="px-2 py-2 text-left rounded-tl-lg">#</th>
+                            <th class="px-2 py-2 text-left">Phương pháp</th>
+                            <th class="px-2 py-2 text-center">Dự đoán</th>
+                            <th class="px-2 py-2 text-center">Winrate</th>
+                            <th class="px-2 py-2 text-center">Lãi/Lỗ</th>
+                            <th class="px-2 py-2 text-center">Mẫu</th>
+                            <th class="px-2 py-2 text-center rounded-tr-lg">Độ tin cậy</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingTable">
+                        <tr><td colspan="7" class="text-center py-4 text-gray-500">Cần thêm dữ liệu</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="dataWarning" class="text-yellow-400 text-sm mt-2 text-center hidden">
+                ⚠️ Cần tối thiểu 30 phiên để thống kê chính xác
+            </p>
+        </section>
+
+        <!-- BIỂU ĐỒ -->
+        <section class="mb-6 grid md:grid-cols-2 gap-4">
+            <div class="glass-card rounded-xl p-4">
+                <h3 class="font-bold mb-3 text-center">📊 So sánh Winrate</h3>
+                <canvas id="winrateChart" height="200"></canvas>
+            </div>
+            <div class="glass-card rounded-xl p-4">
+                <h3 class="font-bold mb-3 text-center">📈 Lợi nhuận TOP 3</h3>
+                <canvas id="profitChart" height="200"></canvas>
+            </div>
+        </section>
+
+        <section class="mb-6 grid md:grid-cols-2 gap-4">
+            <div class="glass-card rounded-xl p-4">
+                <h3 class="font-bold mb-3 text-center">🥧 Phân bố TÀI/XỈU</h3>
+                <canvas id="distributionChart" height="200"></canvas>
+            </div>
+            <div class="glass-card rounded-xl p-4">
+                <h3 class="font-bold mb-3 text-center">📉 Phân tích Chuỗi (Streak)</h3>
+                <canvas id="streakChart" height="200"></canvas>
+            </div>
+        </section>
+
+        <!-- QUẢN LÝ VỐN -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-3 flex items-center gap-2">
+                <span>💰</span> QUẢN LÝ VỐN THÔNG MINH
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Vốn hiện tại (VNĐ)</label>
+                    <input type="number" id="capitalInput" value="10000000" 
+                        class="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onchange="calculateBetting()">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">% cược mỗi tay</label>
+                    <input type="number" id="betPercentInput" value="3" min="1" max="10"
+                        class="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onchange="calculateBetting()">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Số tay thua liên tiếp</label>
+                    <input type="number" id="lossStreakInput" value="0" min="0" max="20"
+                        class="w-full bg-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                        onchange="calculateBetting()">
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-3 text-center mb-4">
+                <div class="p-3 bg-green-900/30 rounded-lg border border-green-600/50">
+                    <p class="text-sm text-gray-400">✅ Cược cố định (An toàn)</p>
+                    <p class="text-xl font-bold text-green-400" id="fixedBet">300,000đ</p>
+                </div>
+                <div class="p-3 bg-blue-900/30 rounded-lg border border-blue-600/50">
+                    <p class="text-sm text-gray-400">📐 Fibonacci</p>
+                    <p class="text-xl font-bold text-blue-400" id="fiboBet">100,000đ</p>
+                </div>
+                <div class="p-3 bg-red-900/30 rounded-lg border border-red-600/50 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-red-500/10 animate-pulse"></div>
+                    <p class="text-sm text-gray-400">⚠️ Martingale</p>
+                    <p class="text-lg font-bold text-red-400" id="martingaleBet">X2 mỗi thua</p>
+                    <p class="text-xs text-red-300 font-bold">🚨 DỄ CHÁY TÀI KHOẢN!</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 bg-green-900/20 rounded-lg text-center border border-green-500/30">
+                    <p class="text-sm text-gray-400">🎯 Chốt lời (+30%)</p>
+                    <p class="text-lg font-bold text-green-400" id="takeProfitTarget">13,000,000đ</p>
+                </div>
+                <div class="p-3 bg-red-900/20 rounded-lg text-center border border-red-500/30">
+                    <p class="text-sm text-gray-400">🛑 Cắt lỗ (-30%)</p>
+                    <p class="text-lg font-bold text-red-400" id="stopLossTarget">7,000,000đ</p>
+                </div>
+            </div>
+
+            <div id="capitalWarning" class="mt-4 p-3 rounded-lg bg-yellow-900/30 border border-yellow-500/50 hidden">
+                <p class="text-yellow-400 text-sm flex items-center gap-2">
+                    <span class="text-xl">⚠️</span>
+                    <span id="capitalWarningText"></span>
+                </p>
+            </div>
+        </section>
+
+        <!-- TIỆN ÍCH -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-3 flex items-center gap-2">
+                <span>🛠️</span> TIỆN ÍCH
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <button onclick="copyRecommendation()" 
+                    class="btn-bounce bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg font-bold transition-all text-sm">
+                    📋 Sao chép
+                </button>
+                <button onclick="exportCSV()" 
+                    class="btn-bounce bg-green-700 hover:bg-green-600 px-4 py-2 rounded-lg font-bold transition-all text-sm">
+                    📤 Xuất CSV
+                </button>
+                <button onclick="document.getElementById('csvFileInput').click()" 
+                    class="btn-bounce bg-blue-700 hover:bg-blue-600 px-4 py-2 rounded-lg font-bold transition-all text-sm">
+                    📥 Nhập CSV
+                </button>
+                <input type="file" id="csvFileInput" accept=".csv" onchange="importCSV(event)" class="hidden">
+                <button onclick="shareToSocial()" 
+                    class="btn-bounce bg-pink-600 hover:bg-pink-500 px-4 py-2 rounded-lg font-bold transition-all text-sm">
+                    🔗 Chia sẻ
+                </button>
+                <button onclick="resetAllData()" 
+                    class="btn-bounce bg-red-700 hover:bg-red-600 px-4 py-2 rounded-lg font-bold transition-all text-sm">
+                    🔄 Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- MẸO TÂM LÝ -->
+        <section class="mb-6 glass-card rounded-xl p-4">
+            <h3 class="font-bold mb-3 flex items-center gap-2">
+                <span>💡</span> MẸO KIỂM SOÁT TÂM LÝ
+            </h3>
+            <div class="grid md:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 bg-gray-800/50 rounded-lg">
+                    <p class="font-bold text-green-400 mb-1">✅ NÊN LÀM:</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>Đặt giới hạn thắng/thua TRƯỚC khi chơi</li>
+                        <li>Nghỉ 10 phút sau mỗi 30 phiên</li>
+                        <li>Chỉ chơi khi tâm lý thoải mái</li>
+                        <li>Ghi chép lại mọi quyết định</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-gray-800/50 rounded-lg">
+                    <p class="font-bold text-red-400 mb-1">❌ TRÁNH:</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>Gấp thếp khi thua (Martingale)</li>
+                        <li>Chơi khi đang tức giận/stress</li>
+                        <li>Vay tiền để chơi</li>
+                        <li>"Một tay nữa thôi" - Bẫy kinh điển!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center text-sm text-gray-500 py-4 border-t border-gray-700">
+            <p class="text-yellow-500 font-bold mb-2">
+                ⚠️ Đây là THỐNG KÊ XÁC SUẤT, KHÔNG đảm bảo thắng 100%.
+            </p>
+            <p class="text-red-400 mb-2">CỜ BẠC CÓ TÍNH GÂY NGHIỆN. CHƠI CÓ TRÁCH NHIỆM.</p>
+            <p class="text-gray-600">© 2024 Soi Cầu Tài Xỉu Pro Max</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== BIẾN TOÀN CỤC ====================
+        let history = [];
+        let detectedFromImage = [];
+        let sessionStats = { wins: 0, losses: 0, startTime: null };
+        let winrateChart = null, profitChart = null, distributionChart = null, streakChart = null;
+
+        // ==================== KHỞI TẠO ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromLocalStorage();
+            initCharts();
+            initDragDrop();
+            initRangeSliders();
+            updateAll();
+            calculateBetting();
+            sessionStats.startTime = new Date();
+        });
+
+        function initRangeSliders() {
+            document.getElementById('darkThreshold').addEventListener('input', function() {
+                document.getElementById('darkThresholdVal').textContent = this.value;
+            });
+            document.getElementById('lightThreshold').addEventListener('input', function() {
+                document.getElementById('lightThresholdVal').textContent = this.value;
+            });
+        }
+
+        // ==================== QUẢN LÝ DỮ LIỆU ====================
+        
+        function addResult(result) {
+            if (result !== 'T' && result !== 'X') return;
+            history.push(result);
+            saveToLocalStorage();
+            updateAll();
+            const btn = result === 'T' ? document.getElementById('btnTai') : document.getElementById('btnXiu');
+            btn.classList.add('scale-110');
+            setTimeout(() => btn.classList.remove('scale-110'), 150);
+        }
+
+        function undoLast() {
+            if (history.length === 0) return;
+            history.pop();
+            saveToLocalStorage();
+            updateAll();
+        }
+
+        function clearAll() {
+            if (history.length === 0) return;
+            if (confirm('Bạn có chắc muốn xóa toàn bộ lịch sử?')) {
+                history = [];
+                saveToLocalStorage();
+                updateAll();
+            }
+        }
+
+        function bulkImport() {
+            const input = document.getElementById('bulkInput').value.toUpperCase();
+            const results = input.split(/[\s,]+/).filter(r => r === 'T' || r === 'X');
+            if (results.length === 0) {
+                alert('Không tìm thấy dữ liệu hợp lệ!');
+                return;
+            }
+            history = history.concat(results);
+            saveToLocalStorage();
+            updateAll();
+            document.getElementById('bulkInput').value = '';
+            alert(`Đã nhập ${results.length} phiên!`);
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('taixiu_history', JSON.stringify(history));
+            localStorage.setItem('taixiu_capital', document.getElementById('capitalInput').value);
+            localStorage.setItem('taixiu_betPercent', document.getElementById('betPercentInput').value);
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('taixiu_history');
+            if (saved) history = JSON.parse(saved);
+            const capital = localStorage.getItem('taixiu_capital');
+            if (capital) document.getElementById('capitalInput').value = capital;
+            const betPercent = localStorage.getItem('taixiu_betPercent');
+            if (betPercent) document.getElementById('betPercentInput').value = betPercent;
+        }
+
+        function resetAllData() {
+            if (confirm('Xóa TẤT CẢ dữ liệu?')) {
+                localStorage.clear();
+                history = [];
+                document.getElementById('capitalInput').value = 10000000;
+                document.getElementById('betPercentInput').value = 3;
+                document.getElementById('lossStreakInput').value = 0;
+                updateAll();
+                calculateBetting();
+            }
+        }
+
+        // ==================== XỬ LÝ HÌNH ẢNH ====================
+
+        function initDragDrop() {
+            const dropZone = document.getElementById('dropZone');
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt => {
+                dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }, false);
+            });
+            ['dragenter', 'dragover'].forEach(evt => {
+                dropZone.addEventListener(evt, () => dropZone.classList.add('dragover'), false);
+            });
+            ['dragleave', 'drop'].forEach(evt => {
+                dropZone.addEventListener(evt, () => dropZone.classList.remove('dragover'), false);
+            });
+            dropZone.addEventListener('drop', e => {
+                if (e.dataTransfer.files.length > 0) processImageFile(e.dataTransfer.files[0]);
+            }, false);
+        }
+
+        function handleImageUpload(event) {
+            if (event.target.files.length > 0) processImageFile(event.target.files[0]);
+        }
+
+        async function processImageFile(file) {
+            const processing = document.getElementById('processingIndicator');
+            const preview = document.getElementById('imagePreview');
+            const status = document.getElementById('processingStatus');
+            
+            processing.classList.remove('hidden');
+            preview.classList.add('hidden');
+            
+            const reader = new FileReader();
+            reader.onload = e => document.getElementById('previewImg').src = e.target.result;
+            reader.readAsDataURL(file);
+
+            const scanMode = document.querySelector('input[name="scanMode"]:checked').value;
+            
+            try {
+                if (scanMode === 'color') {
+                    status.textContent = 'Đang phân tích màu ĐEN/TRẮNG...';
+                    await analyzeImageByColor(file);
+                } else {
+                    status.textContent = 'Đang OCR (10-30 giây)...';
+                    await analyzeImageByOCR(file);
+                }
+            } catch (error) {
+                console.error('Lỗi:', error);
+                alert('Lỗi xử lý ảnh. Thử lại hoặc nhập thủ công.');
+            }
+            
+            processing.classList.add('hidden');
+            if (detectedFromImage.length > 0) {
+                preview.classList.remove('hidden');
+                renderDetectedResults();
+            } else {
+                alert('Không phát hiện được kết quả. Thử điều chỉnh ngưỡng màu hoặc dùng OCR.');
+            }
+        }
+
+        async function analyzeImageByColor(file) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imageData.data;
+                    
+                    const darkThreshold = parseInt(document.getElementById('darkThreshold').value);
+                    const lightThreshold = parseInt(document.getElementById('lightThreshold').value);
+                    
+                    // Chia ảnh thành các cột
+                    const numCells = 25;
+                    const cellWidth = Math.floor(canvas.width / numCells);
+                    detectedFromImage = [];
+                    
+                    const regions = [];
+                    for (let col = 0; col < numCells; col++) {
+                        let darkCount = 0, lightCount = 0, totalPixels = 0;
+                        const startX = col * cellWidth;
+                        const endX = Math.min(startX + cellWidth, canvas.width);
+                        
+                        for (let px = startX; px < endX; px++) {
+                            for (let py = 0; py < canvas.height; py++) {
+                                const i = (py * canvas.width + px) * 4;
+                                const r = data[i], g = data[i + 1], b = data[i + 2];
+                                const brightness = (r + g + b) / 3;
+                                
+                                // Màu đen (TÀI)
+                                if (brightness < darkThreshold) {
+                                    darkCount++;
+                                }
+                                // Màu trắng (XỈU)
+                                if (brightness > lightThreshold) {
+                                    lightCount++;
+                                }
+                                totalPixels++;
+                            }
+                        }
+                        
+                        const darkRatio = darkCount / totalPixels;
+                        const lightRatio = lightCount / totalPixels;
+                        
+                        if (darkRatio > 0.03 || lightRatio > 0.03) {
+                            if (darkRatio > lightRatio && darkRatio > 0.03) {
+                                regions.push('T');
+                            } else if (lightRatio > darkRatio && lightRatio > 0.03) {
+                                regions.push('X');
+                            }
+                        }
+                    }
+                    
+                    // Lọc trùng lặp
+                    detectedFromImage = [];
+                    for (let i = 0; i < regions.length; i++) {
+                        if (i === 0 || regions[i] !== regions[i-1]) {
+                            detectedFromImage.push(regions[i]);
+                        }
+                    }
+                    
+                    resolve();
+                };
+                img.src = URL.createObjectURL(file);
+            });
+        }
+
+        async function analyzeImageByOCR(file) {
+            try {
+                const result = await Tesseract.recognize(file, 'vie+eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            document.getElementById('processingStatus').textContent = 
+                                `Nhận dạng: ${Math.round(m.progress * 100)}%`;
+                        }
+                    }
+                });
+                
+                const text = result.data.text.toUpperCase();
+                const matches = text.match(/[TX]|TÀI|TAI|XIU|XỈU/gi) || [];
+                detectedFromImage = matches.map(m => {
+                    m = m.toUpperCase();
+                    if (m === 'T' || m.includes('TÀI') || m.includes('TAI')) return 'T';
+                    if (m === 'X' || m.includes('XIU') || m.includes('XỈU')) return 'X';
+                    return null;
+                }).filter(x => x !== null);
+            } catch (error) {
+                console.error('OCR Error:', error);
+                detectedFromImage = [];
+            }
+        }
+
+        function renderDetectedResults() {
+            const container = document.getElementById('detectedResults');
+            document.getElementById('detectedCount').textContent = detectedFromImage.length;
+            
+            if (detectedFromImage.length === 0) {
+                container.innerHTML = '<p class="text-gray-500">Không phát hiện được. Điều chỉnh ngưỡng hoặc dùng OCR.</p>';
+                return;
+            }
+            
+            container.innerHTML = detectedFromImage.map((r, i) => `
+                <button onclick="toggleDetectedResult(${i})" 
+                    class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold cursor-pointer transition-all hover:scale-110
+                    ${r === 'T' ? 'tai-ball' : 'xiu-ball'}" title="Click để đổi">
+                    ${r}
+                </button>
+            `).join('');
+        }
+
+        function toggleDetectedResult(index) {
+            detectedFromImage[index] = detectedFromImage[index] === 'T' ? 'X' : 'T';
+            renderDetectedResults();
+        }
+
+        function confirmImageResults() {
+            if (detectedFromImage.length === 0) {
+                alert('Không có kết quả!');
+                return;
+            }
+            history = history.concat(detectedFromImage);
+            saveToLocalStorage();
+            updateAll();
+            clearImagePreview();
+            alert(`Đã nhập ${detectedFromImage.length} phiên từ ảnh!`);
+        }
+
+        function manualEditResults() {
+            const input = prompt('Chỉnh sửa (cách nhau bởi dấu cách):', detectedFromImage.join(' '));
+            if (input !== null) {
+                detectedFromImage = input.toUpperCase().split(/[\s,]+/).filter(r => r === 'T' || r === 'X');
+                renderDetectedResults();
+            }
+        }
+
+        function clearImagePreview() {
+            detectedFromImage = [];
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('imageInput').value = '';
+        }
+
+        // ==================== PHÂN TÍCH TÂM LÝ ====================
+
+        function analyzePsychology() {
+            if (history.length < 5) {
+                resetPsychologyDisplay();
+                return;
+            }
+
+            const currentStreak = getCurrentStreak();
+            let score = 100;
+            let alerts = [];
+
+            // 1. Ngụy biện con bạc
+            const gamblerEl = document.getElementById('gamblerFallacy');
+            if (currentStreak.length >= 4) {
+                const opposite = currentStreak.type === 'T' ? 'XỈU' : 'TÀI';
+                gamblerEl.innerHTML = `
+                    <p class="text-red-400">⚠️ Chuỗi ${currentStreak.length} ${currentStreak.type === 'T' ? 'TÀI' : 'XỈU'}!</p>
+                    <p class="text-yellow-300 text-xs mt-1">Não thì thầm: "${opposite} phải ra!"</p>
+                    <p class="text-gray-400 text-xs">Sự thật: Mỗi phiên độc lập ~50%</p>
+                `;
+                score -= 15;
+                if (currentStreak.length >= 6) alerts.push(`Chuỗi ${currentStreak.length} - Đừng tin "phải đổi"!`);
+            } else {
+                gamblerEl.innerHTML = `<p class="text-green-400">✅ Bình thường</p>`;
+            }
+
+            // 2. Bàn tay nóng
+            const hotHandEl = document.getElementById('hotHandFallacy');
+            const recentWinRate = analyzeAll()[0]?.winrate || 50;
+            if (recentWinRate > 70) {
+                hotHandEl.innerHTML = `
+                    <p class="text-orange-400">⚠️ Đang "hot" - ${recentWinRate.toFixed(0)}%</p>
+                    <p class="text-yellow-300 text-xs">Đừng tăng cược vì tự tin thái quá!</p>
+                `;
+                score -= 10;
+            } else if (recentWinRate < 40) {
+                hotHandEl.innerHTML = `
+                    <p class="text-blue-400">❄️ Đang "cold" - ${recentWinRate.toFixed(0)}%</p>
+                    <p class="text-gray-400 text-xs">Có thể chỉ là variance ngắn hạn</p>
+                `;
+            } else {
+                hotHandEl.innerHTML = `<p class="text-green-400">✅ Win rate ổn định</p>`;
+            }
+
+            // 3. Đuổi theo thua lỗ
+            const lossChaseEl = document.getElementById('lossChasing');
+            const lossStreak = parseInt(document.getElementById('lossStreakInput').value) || 0;
+            if (lossStreak >= 3) {
+                lossChaseEl.innerHTML = `
+                    <p class="text-red-400">🚨 ${lossStreak} thua liên tiếp!</p>
+                    <p class="text-yellow-300 text-xs">DỪNG LẠI! Đừng gấp thếp!</p>
+                    <p class="text-gray-400 text-xs">Martingale = gấp ${Math.pow(2, lossStreak)}x</p>
+                `;
+                score -= lossStreak * 8;
+                alerts.push(`${lossStreak} thua - KHÔNG gấp thếp!`);
+            } else {
+                lossChaseEl.innerHTML = `<p class="text-green-400">✅ Kiểm soát tốt</p>`;
+            }
+
+            // 4. Thiên kiến xác nhận
+            const confirmBiasEl = document.getElementById('confirmationBias');
+            const top3 = analyzeAll().slice(0, 3);
+            const agreement = top3.filter(m => m.prediction === top3[0]?.prediction).length;
+            if (agreement >= 3 && top3[0]?.prediction) {
+                confirmBiasEl.innerHTML = `
+                    <p class="text-yellow-400">⚠️ ${agreement}/3 đồng ý: ${top3[0].prediction === 'T' ? 'TÀI' : 'XỈU'}</p>
+                    <p class="text-gray-400 text-xs">Cẩn thận thiên kiến!</p>
+                `;
+            } else {
+                confirmBiasEl.innerHTML = `
+                    <p class="text-green-400">✅ Kết quả đa dạng</p>
+                    <p class="text-gray-400 text-xs">Tín hiệu không rõ - cân nhắc kỹ</p>
+                `;
+            }
+
+            // 5. Ảo tưởng kiểm soát
+            const illusionEl = document.getElementById('illusionControl');
+            const avgWinrate = analyzeAll().reduce((s, m) => s + m.winrate, 0) / 7;
+            if (avgWinrate >= 65) {
+                illusionEl.innerHTML = `
+                    <p class="text-green-400">✅ WR TB: ${avgWinrate.toFixed(1)}%</p>
+                    <p class="text-yellow-300 text-xs">Nhưng variance vẫn tồn tại</p>
+                `;
+                score += 5;
+            } else {
+                illusionEl.innerHTML = `
+                    <p class="text-gray-400">📊 WR TB: ${avgWinrate.toFixed(1)}%</p>
+                    <p class="text-gray-500 text-xs">Gần ngẫu nhiên (50%)</p>
+                `;
+            }
+
+            // 6. Chi phí chìm
+            const sunkCostEl = document.getElementById('sunkCost');
+            const mins = (new Date() - sessionStats.startTime) / 60000;
+            if (mins > 60) {
+                sunkCostEl.innerHTML = `
+                    <p class="text-yellow-400">⏰ Đã chơi ${Math.floor(mins)} phút</p>
+                    <p class="text-yellow-300 text-xs">Mệt = quyết định tồi!</p>
+                `;
+                score -= 10;
+                if (mins > 120) alerts.push('Quá 2 tiếng - NÊN NGHỈ!');
+            } else {
+                sunkCostEl.innerHTML = `<p class="text-green-400">✅ Tâm lý tươi mới</p>`;
+            }
+
+            // Cập nhật điểm
+            score = Math.max(0, Math.min(100, score));
+            const scoreEl = document.getElementById('psychologyScore');
+            const barEl = document.getElementById('psychologyBar');
+            const adviceEl = document.getElementById('psychologyAdvice');
+            
+            scoreEl.textContent = score + '/100';
+            scoreEl.className = `text-2xl font-bold ${score >= 70 ? 'text-green-400' : score >= 40 ? 'text-yellow-400' : 'text-red-400'}`;
+            barEl.style.width = score + '%';
+
+            if (score >= 80) adviceEl.innerHTML = '🟢 <strong>Tâm lý ổn định!</strong> Duy trì kỷ luật.';
+            else if (score >= 60) adviceEl.innerHTML = '🟡 <strong>Cần chú ý!</strong> Đừng tăng cược.';
+            else if (score >= 40) adviceEl.innerHTML = '🟠 <strong>Cảnh báo!</strong> Nghỉ 15 phút.';
+            else adviceEl.innerHTML = '🔴 <strong>NGUY HIỂM!</strong> DỪNG CHƠI NGAY!';
+
+            const alertSection = document.getElementById('psychologyAlert');
+            if (alerts.length > 0) {
+                alertSection.classList.remove('hidden');
+                document.getElementById('psychologyAlertText').innerHTML = alerts.map(a => `• ${a}`).join('<br>');
+            } else {
+                alertSection.classList.add('hidden');
+            }
+        }
+
+        function resetPsychologyDisplay() {
+            ['gamblerFallacy', 'hotHandFallacy', 'lossChasing', 'confirmationBias', 'illusionControl', 'sunkCost'].forEach(id => {
+                document.getElementById(id).innerHTML = '<p class="text-gray-500">Cần thêm dữ liệu...</p>';
+            });
+            document.getElementById('psychologyScore').textContent = '--';
+            document.getElementById('psychologyBar').style.width = '50%';
+            document.getElementById('psychologyAdvice').textContent = 'Nhập ≥5 phiên để phân tích.';
+            document.getElementById('psychologyAlert').classList.add('hidden');
+        }
+
+        function getCurrentStreak() {
+            if (history.length === 0) return { type: null, length: 0 };
+            let type = history[history.length - 1];
+            let length = 1;
+            for (let i = history.length - 2; i >= 0; i--) {
+                if (history[i] === type) length++;
+                else break;
+            }
+            return { type, length };
+        }
+
+        function analyzeStreaks() {
+            const streaks = { T: [], X: [] };
+            let currentType = null, currentLength = 0;
+            for (const r of history) {
+                if (r === currentType) currentLength++;
+                else {
+                    if (currentType) streaks[currentType].push(currentLength);
+                    currentType = r;
+                    currentLength = 1;
+                }
+            }
+            if (currentType) streaks[currentType].push(currentLength);
+            return streaks;
+        }
+
+        // ==================== PHƯƠNG PHÁP PHÂN TÍCH ====================
+
+        function analyzeСauBet(data) {
+            if (data.length < 2) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            for (let i = 2; i < data.length; i++) {
+                if (data[i-1] === data[i-2]) {
+                    if (data[i] === data[i-1]) { wins++; runningProfit++; }
+                    else { losses++; runningProfit--; }
+                }
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 2 && data[data.length-1] === data[data.length-2]) prediction = data[data.length-1];
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeCau11(data) {
+            if (data.length < 2) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            for (let i = 2; i < data.length; i++) {
+                if (data[i-1] !== data[i-2]) {
+                    const pred = data[i-1] === 'T' ? 'X' : 'T';
+                    if (data[i] === pred) { wins++; runningProfit++; }
+                    else { losses++; runningProfit--; }
+                }
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 2 && data[data.length-1] !== data[data.length-2]) prediction = data[data.length-1] === 'T' ? 'X' : 'T';
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeCau22(data) {
+            if (data.length < 3) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            for (let i = 3; i < data.length; i++) {
+                if (data[i-3] !== data[i-2] && data[i-2] === data[i-1]) {
+                    const pred = data[i-1] === 'T' ? 'X' : 'T';
+                    if (data[i] === pred) { wins++; runningProfit++; }
+                    else { losses++; runningProfit--; }
+                }
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 3) {
+                const l = data.slice(-3);
+                if (l[0] !== l[1] && l[1] === l[2]) prediction = l[2] === 'T' ? 'X' : 'T';
+            }
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeCau31(data) {
+            if (data.length < 4) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            for (let i = 4; i < data.length; i++) {
+                if (data[i-4] !== data[i-3] && data[i-3] === data[i-2] && data[i-2] === data[i-1]) {
+                    const pred = data[i-1] === 'T' ? 'X' : 'T';
+                    if (data[i] === pred) { wins++; runningProfit++; }
+                    else { losses++; runningProfit--; }
+                }
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 4) {
+                const l = data.slice(-4);
+                if (l[0] !== l[1] && l[1] === l[2] && l[2] === l[3]) prediction = l[3] === 'T' ? 'X' : 'T';
+            }
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeCau123(data) {
+            if (data.length < 6) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            for (let i = 6; i < data.length; i++) {
+                if (data[i-6] !== data[i-5] && data[i-5] === data[i-4] && 
+                    data[i-4] !== data[i-3] && data[i-3] === data[i-2] && data[i-2] === data[i-1]) {
+                    const pred = data[i-1] === 'T' ? 'X' : 'T';
+                    if (data[i] === pred) { wins++; runningProfit++; }
+                    else { losses++; runningProfit--; }
+                }
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 6) {
+                const l = data.slice(-6);
+                if (l[0] !== l[1] && l[1] === l[2] && l[2] !== l[3] && l[3] === l[4] && l[4] === l[5])
+                    prediction = l[5] === 'T' ? 'X' : 'T';
+            }
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeMarkov2(data) {
+            if (data.length < 3) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            const trans = {};
+            for (let i = 2; i < data.length; i++) {
+                const st = data[i-2] + data[i-1];
+                if (!trans[st]) trans[st] = { T: 0, X: 0 };
+                trans[st][data[i]]++;
+            }
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            const runTrans = {};
+            for (let i = 2; i < data.length; i++) {
+                const st = data[i-2] + data[i-1];
+                if (runTrans[st]) {
+                    const t = runTrans[st].T, x = runTrans[st].X;
+                    if (t !== x) {
+                        const pred = t > x ? 'T' : 'X';
+                        if (data[i] === pred) { wins++; runningProfit++; }
+                        else { losses++; runningProfit--; }
+                    }
+                }
+                if (!runTrans[st]) runTrans[st] = { T: 0, X: 0 };
+                runTrans[st][data[i]]++;
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 2) {
+                const st = data[data.length-2] + data[data.length-1];
+                if (trans[st] && trans[st].T !== trans[st].X) prediction = trans[st].T > trans[st].X ? 'T' : 'X';
+            }
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeMarkov3(data) {
+            if (data.length < 4) return { prediction: null, wins: 0, losses: 0, samples: 0, profitHistory: [] };
+            const trans = {};
+            for (let i = 3; i < data.length; i++) {
+                const st = data[i-3] + data[i-2] + data[i-1];
+                if (!trans[st]) trans[st] = { T: 0, X: 0 };
+                trans[st][data[i]]++;
+            }
+            let wins = 0, losses = 0, profitHistory = [0], runningProfit = 0;
+            const runTrans = {};
+            for (let i = 3; i < data.length; i++) {
+                const st = data[i-3] + data[i-2] + data[i-1];
+                if (runTrans[st]) {
+                    const t = runTrans[st].T, x = runTrans[st].X;
+                    if (t !== x) {
+                        const pred = t > x ? 'T' : 'X';
+                        if (data[i] === pred) { wins++; runningProfit++; }
+                        else { losses++; runningProfit--; }
+                    }
+                }
+                if (!runTrans[st]) runTrans[st] = { T: 0, X: 0 };
+                runTrans[st][data[i]]++;
+                profitHistory.push(runningProfit);
+            }
+            let prediction = null;
+            if (data.length >= 3) {
+                const st = data[data.length-3] + data[data.length-2] + data[data.length-1];
+                if (trans[st] && trans[st].T !== trans[st].X) prediction = trans[st].T > trans[st].X ? 'T' : 'X';
+            }
+            return { prediction, wins, losses, samples: wins + losses, profitHistory };
+        }
+
+        function analyzeAll() {
+            const methods = [
+                { name: 'Cầu Bệt', fn: analyzeСauBet },
+                { name: 'Cầu 1-1', fn: analyzeCau11 },
+                { name: 'Cầu 2-2', fn: analyzeCau22 },
+                { name: 'Cầu 3-1', fn: analyzeCau31 },
+                { name: 'Cầu 1-2-3', fn: analyzeCau123 },
+                { name: 'Markov Bậc 2', fn: analyzeMarkov2 },
+                { name: 'Markov Bậc 3', fn: analyzeMarkov3 }
+            ];
+            return methods.map(m => {
+                const r = m.fn(history);
+                const wr = r.samples > 0 ? ((r.wins / r.samples) * 100) : 0;
+                return {
+                    name: m.name,
+                    prediction: r.prediction,
+                    winrate: parseFloat(wr.toFixed(1)),
+                    profit: r.wins - r.losses,
+                    samples: r.samples,
+                    profitHistory: r.profitHistory,
+                    confidence: r.samples >= 30 ? 'Cao' : r.samples >= 15 ? 'TB' : 'Thấp'
+                };
+            }).sort((a, b) => b.winrate - a.winrate || b.samples - a.samples);
+        }
+
+        // ==================== CẬP NHẬT GIAO DIỆN ====================
+
+        function updateAll() {
+            updateHistoryDisplay();
+            updateRankingTable();
+            updateRecommendation();
+            updateCharts();
+            analyzePsychology();
+        }
+
+        function updateHistoryDisplay() {
+            const grid = document.getElementById('historyGrid');
+            document.getElementById('totalCount').textContent = history.length;
+            const tCount = history.filter(r => r === 'T').length;
+            document.getElementById('taiCount').textContent = `TÀI: ${tCount}`;
+            document.getElementById('xiuCount').textContent = `XỈU: ${history.length - tCount}`;
+            
+            const streak = getCurrentStreak();
+            document.getElementById('streakInfo').textContent = `Chuỗi: ${streak.length}${streak.type || ''}`;
+
+            if (history.length === 0) {
+                grid.innerHTML = '<p class="text-gray-500 text-sm col-span-full text-center">Chưa có dữ liệu</p>';
+                document.getElementById('recentPattern').innerHTML = '<span class="text-gray-500">Chưa có</span>';
+                return;
+            }
+
+            grid.innerHTML = history.map((r, i) => `
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold cursor-default
+                    ${r === 'T' ? 'tai-ball' : 'xiu-ball'}" title="Phiên ${i + 1}">
+                    ${i + 1}
+                </div>
+            `).join('');
+
+            const last20 = history.slice(-20);
+            document.getElementById('recentPattern').innerHTML = last20.map(r => `
+                <span class="px-2 py-1 rounded font-bold ${r === 'T' ? 'bg-black text-white border border-gray-600' : 'bg-white text-black border border-gray-400'}">
+                    ${r}
+                </span>
+            `).join('');
+        }
+
+        function updateRankingTable() {
+            const tableBody = document.getElementById('rankingTable');
+            const warning = document.getElementById('dataWarning');
+
+            if (history.length < 5) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-gray-500">Cần ≥5 phiên</td></tr>';
+                warning.classList.add('hidden');
+                return;
+            }
+
+            warning.classList.toggle('hidden', history.length >= 30);
+            const results = analyzeAll();
+
+            tableBody.innerHTML = results.map((r, i) => {
+                const wrColor = r.winrate >= 70 ? 'text-green-400' : r.winrate >= 60 ? 'text-yellow-400' : 'text-red-400';
+                const profitColor = r.profit >= 0 ? 'text-green-400' : 'text-red-400';
+                const confColor = r.confidence === 'Cao' ? 'text-green-400' : r.confidence === 'TB' ? 'text-yellow-400' : 'text-gray-400';
+                const predDisplay = r.prediction ? 
+                    `<span class="inline-flex items-center gap-1 font-bold">
+                        <span class="w-4 h-4 rounded-full ${r.prediction === 'T' ? 'bg-black border border-gray-500' : 'bg-white border border-gray-400'}"></span>
+                        ${r.prediction === 'T' ? 'TÀI' : 'XỈU'}
+                    </span>` : '<span class="text-gray-500">—</span>';
+
+                return `
+                    <tr class="border-b border-gray-700/50 ${i === 0 ? 'bg-yellow-900/20' : ''}">
+                        <td class="px-2 py-2 font-bold ${i === 0 ? 'text-yellow-400' : ''}">${i === 0 ? '👑' : i + 1}</td>
+                        <td class="px-2 py-2">${r.name}</td>
+                        <td class="px-2 py-2 text-center">${predDisplay}</td>
+                        <td class="px-2 py-2 text-center ${wrColor} font-bold">${r.winrate}%</td>
+                        <td class="px-2 py-2 text-center ${profitColor}">${r.profit >= 0 ? '+' : ''}${r.profit}</td>
+                        <td class="px-2 py-2 text-center text-gray-400">${r.samples}</td>
+                        <td class="px-2 py-2 text-center ${confColor} text-xs">${r.confidence}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateRecommendation() {
+            const content = document.getElementById('recommendationContent');
+            const section = document.getElementById('mainRecommendation');
+
+            if (history.length < 30) {
+                content.innerHTML = `
+                    <p class="text-yellow-400 text-lg">⏳ Cần thêm ${30 - history.length} phiên</p>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mt-2 max-w-xs mx-auto">
+                        <div class="bg-yellow-500 h-2 rounded-full" style="width: ${(history.length/30)*100}%"></div>
+                    </div>
+                    <p class="text-gray-500 mt-2 text-sm">${history.length}/30</p>
+                `;
+                section.classList.remove('border-black', 'border-white');
+                section.classList.add('border-gray-700');
+                return;
+            }
+
+            const results = analyzeAll();
+            const top1 = results[0];
+            const top2 = results[1];
+            const isSuperSignal = top1.prediction && top2.prediction && 
+                top1.prediction === top2.prediction && (top1.winrate + top2.winrate) / 2 >= 65;
+
+            if (top1.winrate >= 68 && top1.prediction) {
+                section.classList.remove('border-gray-700');
+                section.classList.add(top1.prediction === 'T' ? 'border-gray-600' : 'border-gray-300');
+
+                const bgClass = top1.prediction === 'T' ? 
+                    'bg-gradient-to-r from-gray-800 to-black text-white' : 
+                    'bg-gradient-to-r from-gray-100 to-white text-black';
+
+                content.innerHTML = `
+                    ${isSuperSignal ? '<div class="text-yellow-400 text-xl mb-2 pulse-glow inline-block px-4 py-1 rounded-full border border-yellow-400">🔥 SIÊU CẦU 🔥</div><br>' : ''}
+                    <div class="${bgClass} inline-block px-8 py-4 rounded-xl border-2 ${top1.prediction === 'T' ? 'border-gray-600' : 'border-gray-300'} ${isSuperSignal ? 'pulse-glow' : ''}">
+                        <p class="text-2xl md:text-3xl font-bold flex items-center justify-center gap-2">
+                            ✅ NÊN ĐÁNH: 
+                            <span class="w-8 h-8 rounded-full ${top1.prediction === 'T' ? 'bg-black border-2 border-gray-500' : 'bg-white border-2 border-gray-400'}"></span>
+                            ${top1.prediction === 'T' ? 'TÀI' : 'XỈU'}
+                        </p>
+                        <p class="text-xl mt-2">Winrate: ${top1.winrate}%</p>
+                    </div>
+                    <p class="text-gray-400 mt-3 text-sm">
+                        📊 ${top1.name} | Mẫu: ${top1.samples} | Lãi: ${top1.profit >= 0 ? '+' : ''}${top1.profit}
+                    </p>
+                `;
+            } else {
+                section.classList.remove('border-black', 'border-white');
+                section.classList.add('border-gray-700');
+                content.innerHTML = `
+                    <div class="bg-red-900/50 border-2 border-red-500 inline-block px-8 py-4 rounded-xl">
+                        <p class="text-2xl md:text-3xl font-bold text-red-400">
+                            ⚠️ CẦU XẤU - KHÔNG VÀO TIỀN
+                        </p>
+                        <p class="text-xl mt-2 text-red-300">CHỜ CẦU ĐẸP!</p>
+                    </div>
+                    <p class="text-gray-400 mt-3 text-sm">WR cao nhất: ${top1.winrate}% (${top1.name}) - Chưa đủ ≥68%</p>
+                `;
+            }
+        }
+
+        // ==================== BIỂU ĐỒ ====================
+
+        function initCharts() {
+            const defaultOpts = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#9ca3af' } } },
+                scales: {
+                    y: { grid: { color: '#374151' }, ticks: { color: '#9ca3af' } },
+                    x: { grid: { display: false }, ticks: { color: '#9ca3af' } }
+                }
+            };
+
+            winrateChart = new Chart(document.getElementById('winrateChart'), {
+                type: 'bar',
+                data: { labels: [], datasets: [{ label: 'Winrate (%)', data: [], backgroundColor: [], borderRadius: 5 }] },
+                options: { ...defaultOpts, plugins: { legend: { display: false } }, scales: { ...defaultOpts.scales, y: { ...defaultOpts.scales.y, beginAtZero: true, max: 100 } } }
+            });
+
+            profitChart = new Chart(document.getElementById('profitChart'), {
+                type: 'line',
+                data: { labels: [], datasets: [] },
+                options: { ...defaultOpts, plugins: { legend: { position: 'bottom' } }, scales: { ...defaultOpts.scales, x: { display: false } } }
+            });
+
+            // TÀI = Đen (#333), XỈU = Trắng (#fff)
+            distributionChart = new Chart(document.getElementById('distributionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['TÀI (Đen)', 'XỈU (Trắng)'],
+                    datasets: [{ data: [50, 50], backgroundColor: ['#1a1a1a', '#ffffff'], borderColor: ['#444', '#ccc'], borderWidth: 2 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#9ca3af' } } } }
+            });
+
+            streakChart = new Chart(document.getElementById('streakChart'), {
+                type: 'bar',
+                data: { labels: [], datasets: [] },
+                options: { ...defaultOpts, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        function updateCharts() {
+            if (history.length < 5) {
+                winrateChart.data.labels = [];
+                winrateChart.data.datasets[0].data = [];
+                winrateChart.update();
+                profitChart.data.datasets = [];
+                profitChart.update();
+                return;
+            }
+
+            const results = analyzeAll();
+
+            // Winrate
+            winrateChart.data.labels = results.map(r => r.name.split(' ').slice(0, 2).join('\n'));
+            winrateChart.data.datasets[0].data = results.map(r => r.winrate);
+            winrateChart.data.datasets[0].backgroundColor = results.map(r => 
+                r.winrate >= 70 ? '#22c55e' : r.winrate >= 60 ? '#eab308' : '#ef4444'
+            );
+            winrateChart.update();
+
+            // Profit
+            const top3 = results.slice(0, 3);
+            const colors = ['#22c55e', '#3b82f6', '#a855f7'];
+            const maxLen = Math.max(...top3.map(r => r.profitHistory?.length || 0));
+            profitChart.data.labels = Array.from({length: maxLen}, (_, i) => i + 1);
+            profitChart.data.datasets = top3.map((r, i) => ({
+                label: r.name, data: r.profitHistory || [], borderColor: colors[i],
+                fill: false, tension: 0.3, pointRadius: 0
+            }));
+            profitChart.update();
+
+            // Distribution
+            const tCount = history.filter(r => r === 'T').length;
+            distributionChart.data.datasets[0].data = [tCount, history.length - tCount];
+            distributionChart.update();
+
+            // Streak
+            const streaks = analyzeStreaks();
+            const maxStreak = Math.max(...streaks.T.concat(streaks.X), 1);
+            const labels = Array.from({length: maxStreak}, (_, i) => `${i + 1}`);
+            streakChart.data.labels = labels;
+            streakChart.data.datasets = [
+                { label: 'TÀI', data: labels.map((_, i) => streaks.T.filter(s => s === i + 1).length), backgroundColor: '#1a1a1a', borderColor: '#444', borderWidth: 1 },
+                { label: 'XỈU', data: labels.map((_, i) => streaks.X.filter(s => s === i + 1).length), backgroundColor: '#ffffff', borderColor: '#ccc', borderWidth: 1 }
+            ];
+            streakChart.update();
+        }
+
+        // ==================== QUẢN LÝ VỐN ====================
+
+        function calculateBetting() {
+            const capital = parseFloat(document.getElementById('capitalInput').value) || 0;
+            const betPercent = parseFloat(document.getElementById('betPercentInput').value) || 3;
+            const lossStreak = parseInt(document.getElementById('lossStreakInput').value) || 0;
+
+            const fixedBet = capital * (betPercent / 100);
+            document.getElementById('fixedBet').textContent = formatMoney(fixedBet);
+
+            const fibo = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55];
+            const fiboMult = fibo[Math.min(lossStreak, fibo.length - 1)];
+            document.getElementById('fiboBet').textContent = formatMoney(capital * 0.01 * fiboMult);
+
+            const martingale = fixedBet * Math.pow(2, lossStreak);
+            document.getElementById('martingaleBet').innerHTML = lossStreak > 0 ? 
+                `${formatMoney(martingale)}<br><span class="text-xs">Gấp ${Math.pow(2, lossStreak)}x!</span>` : 'X2 mỗi thua';
+
+            document.getElementById('takeProfitTarget').textContent = formatMoney(capital * 1.3);
+            document.getElementById('stopLossTarget').textContent = formatMoney(capital * 0.7);
+
+            const warn = document.getElementById('capitalWarning');
+            const warnText = document.getElementById('capitalWarningText');
+            if (lossStreak >= 5) {
+                warn.classList.remove('hidden');
+                warnText.textContent = `${lossStreak} thua! Martingale = ${formatMoney(martingale)}. RẤT NGUY HIỂM!`;
+            } else if (capital < 1000000) {
+                warn.classList.remove('hidden');
+                warnText.textContent = 'Vốn thấp - cược nhỏ và cẩn thận!';
+            } else {
+                warn.classList.add('hidden');
+            }
+            saveToLocalStorage();
+        }
+
+        function formatMoney(amt) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(amt);
+        }
+
+        // ==================== TIỆN ÍCH ====================
+
+        function copyRecommendation() {
+            if (history.length < 30) { alert('Cần ≥30 phiên!'); return; }
+            const results = analyzeAll();
+            const top1 = results[0];
+            const streak = getCurrentStreak();
+            
+            let text = `🎲 SOI CẦU TÀI XỈU PRO MAX 🎲\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `📊 Tổng: ${history.length} phiên\n`;
+            text += `🔄 Chuỗi: ${streak.length}${streak.type || ''}\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            if (top1.winrate >= 68 && top1.prediction) {
+                text += `✅ KHUYẾN NGHỊ: ${top1.prediction === 'T' ? 'TÀI (Đen)' : 'XỈU (Trắng)'}\n`;
+                text += `📈 Winrate: ${top1.winrate}% (${top1.name})\n`;
+            } else {
+                text += `⚠️ CẦU XẤU - CHỜ CẦU ĐẸP\n`;
+            }
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `⚠️ Thống kê xác suất, không đảm bảo 100%`;
+
+            navigator.clipboard.writeText(text).then(() => alert('Đã sao chép!')).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); document.body.removeChild(ta);
+                alert('Đã sao chép!');
+            });
+        }
+
+        function exportCSV() {
+            if (history.length === 0) { alert('Không có dữ liệu!'); return; }
+            let csv = 'Phien,KetQua\n';
+            history.forEach((r, i) => csv += `${i + 1},${r}\n`);
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `taixiu_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+        }
+
+        function importCSV(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = e.target.result.split('\n').slice(1);
+                const newResults = lines.map(line => {
+                    const r = line.split(',')[1]?.trim().toUpperCase();
+                    return (r === 'T' || r === 'X') ? r : null;
+                }).filter(x => x);
+                if (newResults.length > 0) {
+                    if (confirm(`${newResults.length} phiên. Thêm (OK) hay thay thế (Cancel)?`)) {
+                        history = history.concat(newResults);
+                    } else { history = newResults; }
+                    saveToLocalStorage(); updateAll();
+                    alert(`Đã nhập ${newResults.length} phiên!`);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function shareToSocial() {
+            const text = `Soi Cầu Tài Xỉu Pro Max - ${history.length} phiên đã phân tích!`;
+            if (navigator.share) {
+                navigator.share({ title: 'Soi Cầu Tài Xỉu', text, url: window.location.href });
+            } else { copyRecommendation(); }
+        }
+
+        // Phím tắt
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'INPUT') return;
+            if (e.key.toUpperCase() === 'T') addResult('T');
+            else if (e.key.toUpperCase() === 'X') addResult('X');
+            else if (e.key === 'z' && e.ctrlKey) { e.preventDefault(); undoLast(); }
+        });
+    </script>
+</body>
+</html>
